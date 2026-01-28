@@ -101,3 +101,181 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "Створити мобільний маркетплейс КУПУЙКО з функціями реєстрації, створення оголошень з фото, перегляду товарів, пошуку, повідомлень та профілю. AI-помічник для генерації описів."
+
+backend:
+  - task: "Auth API (register, login, JWT)"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Реалізовано реєстрацію, вхід, JWT токени. Протестовано curl - працює."
+
+  - task: "Listings API (CRUD)"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Створено endpoints для створення, отримання, фільтрації оголошень. Підтримка base64 фото."
+
+  - task: "Messages API"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Реалізовано conversations, отримання повідомлень, відправку."
+
+  - task: "AI Description Generation"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Інтеграція з Gemini Flash через emergentintegrations. Генерує українські описи товарів."
+
+  - task: "User Profile API"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Оновлення профілю (ім'я, телефон, аватар)."
+
+frontend:
+  - task: "Auth Screens (Login, Register)"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/(auth)/"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Створено екрани входу та реєстрації з валідацією."
+
+  - task: "Tab Navigation"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/(tabs)/"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "5 табів: Головна, Категорії, Створити, Повідомлення, Профіль."
+
+  - task: "Home Feed Screen"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/(tabs)/index.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "FlashList для списку товарів, пошук, pull-to-refresh."
+
+  - task: "Create Listing Screen"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/(tabs)/create.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Multi-image picker (до 5), AI опис, форма з категоріями та станом."
+
+  - task: "Categories Screen"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/(tabs)/categories.tsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "8 категорій з іконками та кольорами."
+
+  - task: "Messages Screen"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/(tabs)/messages.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Список розмов з непрочитаними повідомленнями."
+
+  - task: "Profile Screen"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/(tabs)/profile.tsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Профіль з аватаром, статистикою, моїми оголошеннями, виходом."
+
+  - task: "Auth Context & API Integration"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/contexts/AuthContext.tsx, /app/frontend/utils/api.ts"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "React Context для auth, axios з auto-token, SecureStore для JWT."
+
+metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 0
+  run_ui: false
+
+test_plan:
+  current_focus:
+    - "Backend APIs протестовані curl - працюють"
+    - "Frontend потрібно протестувати на телефоні через Expo Go"
+  stuck_tasks: []
+  test_all: false
+  test_priority: "high_first"
+
+agent_communication:
+  - agent: "main"
+    message: "MVP КУПУЙКО готовий. Backend протестований і працює. Frontend готовий для тестування на телефоні через Expo Go. Всі основні функції реалізовані: auth, оголошення, AI опис, повідомлення, профіль."
